@@ -1,0 +1,59 @@
+== The tree can explain itself ==
+|--- rpe <= 7.50
+|   |--- sleep_hours <= 7.15
+|   |   |--- sleep_hours <= 6.15
+|   |   |   |--- truncated branch of depth 3
+|   |   |--- sleep_hours >  6.15
+|   |   |   |--- truncated branch of depth 3
+|   |--- sleep_hours >  7.15
+|   |   |--- reps_done <= 5.50
+|   |   |   |--- truncated branch of depth 3
+|   |   |--- reps_done >  5.50
+|   |   |   |--- truncated branch of depth 3
+|--- rpe >  7.50
+|   |--- sleep_hours <= 7.75
+|   |   |--- reps_done <= 10.50
+|   |   |   |--- truncated branch of depth 3
+|   |   |--- reps_done >  10.50
+|   |   |   |--- class: 0
+|   |--- sleep_hours >  7.75
+|   |   |--- reps_done <= 10.50
+|   |   |   |--- truncated branch of depth 3
+|   |   |--- reps_done >  10.50
+|   |   |   |--- class: 1
+
+== System vs baseline on the same 400 sets ==
+baseline accuracy 0.76 | false positive rate 0.29
+tree     accuracy 0.78 | false positive rate 0.15
+
+== Some example suggestions ==
+set 0: reps 11.0/10.0, rpe 9.0, sleep 7.2 -> Keep the same weight  (not sure, how did it feel? you decide)  [asked user + baseline, conf 50%]
+set 1: reps 8.0/8.0, rpe 9.0, sleep 7.0 -> Keep the same weight  [model, conf 98%]
+set 2: reps 4.0/6.0, rpe nan, sleep 9.0 -> Keep the same weight  (not sure, how did it feel? you decide)  [asked user + baseline, conf 55%]
+set 3: reps 4.0/6.0, rpe nan, sleep 8.1 -> Keep the same weight  (not sure, how did it feel? you decide)  [asked user + baseline, conf 55%]
+set 4: reps 8.0/8.0, rpe 8.0, sleep 8.6 -> Add 2.5 kg next time  (not sure, how did it feel? you decide)  [asked user + baseline, conf 65%]
+set 5: reps 10.0/10.0, rpe nan, sleep 6.9 -> Add 2.5 kg next time  (not sure, how did it feel? you decide)  [asked user + baseline, conf 54%]
+model down -> Keep the same weight  (simple mode)
+
+== Dashboard ==
+ week  False positive rate   ECE  Escalation rate  PSI (sleep)
+    1                0.162 0.042            0.330        0.008
+    2                0.177 0.047            0.300        0.002
+    3                0.138 0.055            0.320        0.011
+    4                0.187 0.058            0.328        0.004
+    5                0.147 0.047            0.375        0.019
+    6                0.185 0.049            0.302        0.002
+    7                0.169 0.060            0.325        0.012
+    8                0.206 0.062            0.340        0.030
+    9                0.171 0.043            0.338        0.034
+   10                0.213 0.107            0.335        0.074
+   11                0.225 0.097            0.272        0.099
+   12                0.258 0.150            0.300        0.211
+   13                0.249 0.119            0.250        0.320
+   14                0.234 0.144            0.305        0.528
+   15                0.229 0.108            0.240        0.624
+   16                0.216 0.114            0.222        0.776
+ALARM: False positive rate crossed 0.22 in week 11 -> tell the developer, switch the app to the baseline rule
+ALARM: ECE crossed 0.08 in week 10 -> tell the developer, switch the app to the baseline rule
+ALARM: PSI (sleep) crossed 0.25 in week 13 -> tell the developer, switch the app to the baseline rule
+saved dashboard.png
